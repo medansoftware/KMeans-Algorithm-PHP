@@ -1,55 +1,59 @@
 <?php
 
-include '../src/Kmeans.php'; // Load Kmeans
+include '../src/KMeans.php';
 
-$Kmeans = new \Algorithm\Kmeans;
+$Kmeans = new \Algorithm\KMeans;
+
 $Kmeans->setAttributes(array(
-	'A', 'B'
+    'A',
+    'B'
 ));
 
-$Kmeans->setDataFromArgs(1, 1);  // "First Argument" assign to "First Attribute" and "Second Argument" assign to "Second Attribute" etc.
+$Kmeans->setDataFromArgs(1, 1);
 $Kmeans->setDataFromArgs(2, 1);
 $Kmeans->setDataFromArgs(4, 3);
 $Kmeans->setDataFromArgs(5, 4);
 
-$Kmeans->setClusterCount(2); // Set amount of cluster
-$Kmeans->setCentroid(0, 1); // Choose centroid from array key or left blank will auto fill
+$Kmeans->setClusterCount(2);
 
-// $Kmeans->generateCentroids(); // Generate random centroid
+/*
+ * Select data points at index 0 and 1 as initial centroids.
+ *
+ * If this is not specified, K-Means will generate
+ * random initial centroids automatically.
+ */
+$Kmeans->setCentroid(0, 1);
 
-// initialized centroid
-echo "<pre>";
-print_r (array('initial_centroid' => $Kmeans->getInitialCentroid()));
-echo "</pre>";
+echo '<h2>Initial Centroids</h2>';
+echo '<pre>';
+print_r($Kmeans->getInitialCentroid());
+echo '</pre>';
 
-// Looping for iteration
-$i = 1;
-for (; ; ) {
-	$Kmeans->setIteration($i);
-	$Kmeans->run();
-	if ($Kmeans->isDone()) {
-		echo '<h1>Result</h1>';
-		echo '<hr>';
+/*
+ * Run K-Means with a maximum of 100 iterations.
+ */
+$Kmeans->setIteration(100);
+$Kmeans->run();
 
-		echo '<h2>Centroid</h2>';
-		echo "<pre>";
-		print_r ($Kmeans->getCentroid());
-		echo "</pre>";
+echo '<h1>Result</h1>';
+echo '<hr>';
 
-		echo '<h2>Iteration Total</h2>';
-		echo 'Iteration ended on : '.$Kmeans->countIterations();
+echo '<h2>Centroids</h2>';
+echo '<pre>';
+print_r($Kmeans->getCentroid());
+echo '</pre>';
 
-		echo '<h2>Iteration Logs</h2>';
-		echo "<pre>";
-		print_r (array('logs' => $Kmeans->catchLogs()));
-		echo "</pre>";
+echo '<h2>Iteration Total</h2>';
+echo 'Iterations executed: ' . $Kmeans->countIterations();
 
-		echo '<h2>All Result</h2>';
-		echo "<pre>";
-		print_r ($Kmeans->getAllResults());
-		echo "</pre>";
-		break;
-	}
+echo '<h2>Iteration Logs</h2>';
+echo '<pre>';
+print_r(array(
+    'logs' => $Kmeans->catchLogs()
+));
+echo '</pre>';
 
-	$i++;
-}
+echo '<h2>All Results</h2>';
+echo '<pre>';
+print_r($Kmeans->getAllResults());
+echo '</pre>';
